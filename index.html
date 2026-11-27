@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pengakoll">
+<meta name="theme-color" content="#1f8a5b">
+<title>Pengakoll</title>
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="laddar">
+<!-- Pengakoll – håll koll på dina pengar och spara till saker du vill ha.
+     Allt sparas bara i den här mobilen (i webbläsarens minne). -->
+<header class="topp">
+  <div class="rubrik">Pengakoll</div>
+  <div class="saldo-text">Du har</div>
+  <div class="saldo" id="saldo">0 kr</div>
+  <div class="manad" id="manad"></div>
+</header>
+
+<main>
+  <div class="knappar">
+    <button class="stor in" data-typ="in">+ Fick pengar</button>
+    <button class="stor ut" data-typ="ut">− Använde pengar</button>
+  </div>
+
+  <section>
+    <h2>Sparmål <button class="liten" id="nytt-mal">+ Nytt</button></h2>
+    <div id="mal"></div>
+  </section>
+
+  <section>
+    <h2>Den här månaden</h2>
+    <div id="statistik"></div>
+  </section>
+
+  <section>
+    <h2>Historik</h2>
+    <div id="historik"></div>
+  </section>
+
+  <section>
+    <h2>Inställningar</h2>
+    <div class="kort">
+      <label class="rad">Veckopeng (kr) <input id="veckopeng" inputmode="decimal" placeholder="0"></label>
+      <label class="rad">Kommer på
+        <select id="veckodag">
+          <option value="1">måndagar</option><option value="2">tisdagar</option><option value="3">onsdagar</option>
+          <option value="4">torsdagar</option><option value="5">fredagar</option><option value="6">lördagar</option><option value="0">söndagar</option>
+        </select>
+      </label>
+      <p class="tips">Veckopengen läggs till av sig själv varje vecka.</p>
+      <p class="tips">Allt sparas i den här mobilen.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Rutan som kommer upp när man skriver in pengar eller ett sparmål -->
+<div class="bakgrund" id="ruta" hidden>
+  <form class="ruta" id="formular" autocomplete="off">
+    <h3 id="ruta-rubrik"></h3>
+    <input id="belopp" class="belopp" inputmode="decimal" placeholder="0 kr" required>
+    <input id="text" placeholder="Vad? (till exempel Godis)" maxlength="40">
+    <div class="val" id="kategorier"></div>
+    <div class="knapprad">
+      <button type="button" class="liten" id="avbryt">Avbryt</button>
+      <button type="submit" class="liten fyllt" id="klar">Klar</button>
+    </div>
+  </form>
+</div>
+
+<div class="bakgrund mitten" id="fråga" hidden>
+  <div class="ruta liten-ruta">
+    <h3 id="fråga-text"></h3>
+    <div class="knapprad"><button class="liten" id="fråga-nej">Avbryt</button><button class="liten farlig" id="fråga-ja">Ta bort</button></div>
+  </div>
+</div>
+
+<div class="meddelande" id="meddelande" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
